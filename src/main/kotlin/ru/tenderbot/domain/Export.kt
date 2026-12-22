@@ -1,4 +1,4 @@
-package tenderbot.domain
+package ru.tenderbot.domain
 
 import java.net.URI
 

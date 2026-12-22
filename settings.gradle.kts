@@ -1,1 +1,1 @@
-rootProject.name = "TenderBot"
+rootProject.name = "tender-bot"
