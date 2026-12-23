@@ -49,3 +49,4 @@ out/
 *.db-shm
 *.db-wal
 *.log
+/docs/stage-0/

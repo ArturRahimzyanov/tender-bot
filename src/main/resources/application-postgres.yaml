@@ -1,0 +1,17 @@
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  data:
+    jdbc:
+      dialect: postgresql
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/tenderbot
+    username: tenderbot
+    password: ${TENDERBOT_DB_PASSWORD}
+    hikari:
+      pool-name: TenderBotPool
+      maximum-pool-size: 3
+      minimum-idle: 0
+      connection-timeout: 5000
+      data-source-properties:
+        connectTimeout: 5

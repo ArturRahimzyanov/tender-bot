@@ -1,12 +1,47 @@
 spring:
   application:
     name: tender-bot
+  profiles:
+    group:
+      db-check: postgres
+  flyway:
+    enabled: false
   main:
     web-application-type: none
     log-startup-info: false
+    banner-mode: "off"
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 20s
+      redirects: dont-follow
+      cookie-handling: disable
 
 tenderbot:
   collection:
     interval: 12h
     min-price-rub: 100000
     max-price-rub: 500000
+  sprosradar:
+    base-url: https://sprosradar.ru
+    query: мобильного приложения
+    limit: 20
+    max-attempts: 3
+
+---
+# Локальный пример и поиск закупок работают без PostgreSQL.
+spring:
+  config:
+    activate:
+      on-profile: "!postgres"
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+
+---
+# Диагностический профиль db-check подключается к БД только для чтения.
+spring:
+  config:
+    activate:
+      on-profile: "postgres & !db-check"
+  flyway:
+    enabled: true

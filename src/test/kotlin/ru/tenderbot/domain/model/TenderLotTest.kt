@@ -11,6 +11,7 @@ import java.util.Currency
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 class TenderLotTest {
@@ -33,6 +34,27 @@ class TenderLotTest {
         )
         assertEquals(LotKey("eis", "00042", "1"), lot.key)
         assertEquals(lot.key, revision.key)
+    }
+
+    @Test
+    fun tenderIdentitySurvivesDifferentSourcesRevisionsAndMissingLotNumbers() {
+        val key = assertNotNull(lot.tenderKey)
+        val otherSource = lot.copy(source = "another", version = "2", lotNumber = null, sourceLotId = "42")
+        assertNull(otherSource.key)
+        assertEquals(key, otherSource.tenderKey)
+        assertEquals(key, lot.copy(lotNumber = "2").tenderKey)
+        assertEquals(key, TenderKey.from(" eis ", " 00042\t"))
+        assertNotEquals(key, TenderKey.from("eis", "42"))
+        assertNotEquals(key, TenderKey.from("other", "00042"))
+    }
+
+    @Test
+    fun incompleteTenderIdentityCannotBeUsedForUpsert() {
+        assertNull(lot.copy(primaryPlatform = null).tenderKey)
+        assertNull(lot.copy(primaryPlatform = " ").tenderKey)
+        assertNull(lot.copy(primaryPlatform = "a b").tenderKey)
+        assertNull(lot.copy(purchaseNumber = null).tenderKey)
+        assertNull(lot.copy(purchaseNumber = "\t ").tenderKey)
     }
 
     @Test

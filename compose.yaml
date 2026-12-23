@@ -1,0 +1,30 @@
+name: tenderbot
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: tenderbot
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+      - tenderbot_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-tenderbot.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tenderbot", "-d", "tenderbot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
+
+secrets:
+  postgres_password:
+    environment: TENDERBOT_POSTGRES_PASSWORD
+  tenderbot_password:
+    environment: TENDERBOT_DB_PASSWORD

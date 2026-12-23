@@ -1,0 +1,459 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2060" height="2060" viewBox="0 0 2060 2060" role="img" aria-labelledby="title desc">
+<title id="title">TenderBot — схема PostgreSQL</title>
+<desc id="desc">Закупка и подтверждённые лоты связаны со снимками. Выводы об условиях ссылаются на версии документов. Уведомление ссылается на снимок и оценку, у каждой попытки доставки свой номер.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#162c45}
+.bg{fill:#f4f7fa}.box{fill:#fff;stroke:#b7c8d7;stroke-width:1.5}.rule{stroke:#dbe4ed;fill:none;stroke-width:1.3}
+.title{font-size:35px;font-weight:700}.legend{font-size:19px;fill:#3b536d}.sub{font-size:18px;fill:#445c71}
+.name,.col,.type,.spec{font-family:Menlo,Consolas,'Liberation Mono',monospace}
+.name{font-size:25px;font-weight:700}.col{font-size:20px}.type{font-size:19px;fill:#485d72}
+.spec{font-size:17px;fill:#274058}.mark{font-size:16px;font-weight:700}
+.a0 .name,.a0 .mark{fill:#185395}.a0 .bghead{fill:#e2edfb}
+.a1 .name,.a1 .mark{fill:#006761}.a1 .bghead{fill:#daf2ec}
+.a2 .name,.a2 .mark{fill:#77408e}.a2 .bghead{fill:#f1e7f7}
+.edge,.optional{stroke:#46627c;fill:none;stroke-width:2.5;stroke-linejoin:round}
+.optional{stroke-dasharray:8 6}.card{font-size:18px;font-weight:700;fill:#334e69}
+.caption{font-size:19px;fill:#334e69}.annotation{font-size:18px;fill:#45617a}
+</style>
+<rect x="0" y="0" width="2060" height="2060" rx="0" class="bg"/>
+<text x="54" y="58" class="title" text-anchor="start">TenderBot   /   Закупки и уведомления</text>
+<text x="2006" y="55" class="legend" text-anchor="end">PostgreSQL 17     ·     Проект схемы</text>
+<text x="54" y="107" class="legend" text-anchor="start">PK первичный ключ   ·   FK внешний ключ   ·   UQ уникальная комбинация   ·   IX индекс   ·   UX уникальный индекс   ·   ? допускает NULL</text>
+<text x="2006" y="107" class="legend" text-anchor="end">Кратность   1  ·  0..1  ·  0..*</text>
+<path class="rule" d="M54 128 H2006"/>
+<g id="tenders" class="a0" transform="translate(54 156)">
+<rect x="0" y="0" width="536" height="227" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">tenders</text>
+<text x="20" y="61" class="sub" text-anchor="start">Закупка первичной площадки</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK</text>
+<text x="88" y="106" class="col" text-anchor="start">id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start"></text>
+<text x="88" y="134" class="col" text-anchor="start">primary_platform</text>
+<text x="498" y="134" class="type" text-anchor="end">text</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">purchase_number</text>
+<text x="498" y="162" class="type" text-anchor="end">text</text>
+<path class="rule" d="M16 176 H520"/>
+<text x="18" y="204" class="mark" text-anchor="start">UQ</text>
+<text x="65" y="204" class="spec" text-anchor="start">primary_platform, purchase_number</text>
+</g>
+<g id="lots" class="a0" transform="translate(762 156)">
+<rect x="0" y="0" width="536" height="152" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">lots</text>
+<text x="20" y="61" class="sub" text-anchor="start">Подтверждённый номер лота</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">tender_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK</text>
+<text x="88" y="134" class="col" text-anchor="start">lot_number</text>
+<text x="498" y="134" class="type" text-anchor="end">text</text>
+</g>
+<g id="notice_snapshots" class="a0" transform="translate(54 450)">
+<rect x="0" y="0" width="536" height="859" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">notice_snapshots</text>
+<text x="20" y="61" class="sub" text-anchor="start">Один вариант извещения из одного источника</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK</text>
+<text x="88" y="106" class="col" text-anchor="start">id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">FK</text>
+<text x="88" y="134" class="col" text-anchor="start">tender_id</text>
+<text x="498" y="134" class="type" text-anchor="end">bigint</text>
+<text x="520" y="134" class="mark" text-anchor="end">?</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">source</text>
+<text x="498" y="162" class="type" text-anchor="end">text</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">reported_number</text>
+<text x="498" y="190" class="type" text-anchor="end">text</text>
+<text x="520" y="190" class="mark" text-anchor="end">?</text>
+<text x="17" y="218" class="mark" text-anchor="start"></text>
+<text x="88" y="218" class="col" text-anchor="start">source_version</text>
+<text x="498" y="218" class="type" text-anchor="end">text</text>
+<text x="520" y="218" class="mark" text-anchor="end">?</text>
+<text x="17" y="246" class="mark" text-anchor="start"></text>
+<text x="88" y="246" class="col" text-anchor="start">content_hash</text>
+<text x="498" y="246" class="type" text-anchor="end">bytea</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">first_seen_at</text>
+<text x="498" y="274" class="type" text-anchor="end">timestamptz</text>
+<text x="17" y="302" class="mark" text-anchor="start"></text>
+<text x="88" y="302" class="col" text-anchor="start">last_seen_at</text>
+<text x="498" y="302" class="type" text-anchor="end">timestamptz</text>
+<text x="17" y="330" class="mark" text-anchor="start"></text>
+<text x="88" y="330" class="col" text-anchor="start">is_current</text>
+<text x="498" y="330" class="type" text-anchor="end">boolean</text>
+<text x="17" y="358" class="mark" text-anchor="start"></text>
+<text x="88" y="358" class="col" text-anchor="start">kind</text>
+<text x="498" y="358" class="type" text-anchor="end">text</text>
+<text x="17" y="386" class="mark" text-anchor="start"></text>
+<text x="88" y="386" class="col" text-anchor="start">status</text>
+<text x="498" y="386" class="type" text-anchor="end">text</text>
+<text x="17" y="414" class="mark" text-anchor="start"></text>
+<text x="88" y="414" class="col" text-anchor="start">title</text>
+<text x="498" y="414" class="type" text-anchor="end">text</text>
+<text x="520" y="414" class="mark" text-anchor="end">?</text>
+<text x="17" y="442" class="mark" text-anchor="start"></text>
+<text x="88" y="442" class="col" text-anchor="start">primary_url</text>
+<text x="498" y="442" class="type" text-anchor="end">text</text>
+<text x="520" y="442" class="mark" text-anchor="end">?</text>
+<text x="17" y="470" class="mark" text-anchor="start"></text>
+<text x="88" y="470" class="col" text-anchor="start">source_url</text>
+<text x="498" y="470" class="type" text-anchor="end">text</text>
+<text x="520" y="470" class="mark" text-anchor="end">?</text>
+<text x="17" y="498" class="mark" text-anchor="start"></text>
+<text x="88" y="498" class="col" text-anchor="start">price</text>
+<text x="498" y="498" class="type" text-anchor="end">numeric</text>
+<text x="520" y="498" class="mark" text-anchor="end">?</text>
+<text x="17" y="526" class="mark" text-anchor="start"></text>
+<text x="88" y="526" class="col" text-anchor="start">currency</text>
+<text x="498" y="526" class="type" text-anchor="end">text</text>
+<text x="520" y="526" class="mark" text-anchor="end">?</text>
+<text x="17" y="554" class="mark" text-anchor="start"></text>
+<text x="88" y="554" class="col" text-anchor="start">deadline_date</text>
+<text x="498" y="554" class="type" text-anchor="end">date</text>
+<text x="520" y="554" class="mark" text-anchor="end">?</text>
+<text x="17" y="582" class="mark" text-anchor="start"></text>
+<text x="88" y="582" class="col" text-anchor="start">deadline_time</text>
+<text x="498" y="582" class="type" text-anchor="end">time</text>
+<text x="520" y="582" class="mark" text-anchor="end">?</text>
+<text x="17" y="610" class="mark" text-anchor="start"></text>
+<text x="88" y="610" class="col" text-anchor="start">deadline_zone</text>
+<text x="498" y="610" class="type" text-anchor="end">text</text>
+<text x="520" y="610" class="mark" text-anchor="end">?</text>
+<text x="17" y="638" class="mark" text-anchor="start"></text>
+<text x="88" y="638" class="col" text-anchor="start">lots_known</text>
+<text x="498" y="638" class="type" text-anchor="end">boolean</text>
+<text x="17" y="666" class="mark" text-anchor="start"></text>
+<text x="88" y="666" class="col" text-anchor="start">documents_known</text>
+<text x="498" y="666" class="type" text-anchor="end">boolean</text>
+<text x="17" y="694" class="mark" text-anchor="start"></text>
+<text x="88" y="694" class="col" text-anchor="start">package_complete</text>
+<text x="498" y="694" class="type" text-anchor="end">boolean</text>
+<text x="520" y="694" class="mark" text-anchor="end">?</text>
+<path class="rule" d="M16 708 H520"/>
+<text x="18" y="736" class="mark" text-anchor="start">UQ</text>
+<text x="65" y="736" class="spec" text-anchor="start">tender_id, source, content_hash</text>
+<text x="18" y="761" class="mark" text-anchor="start">UQ</text>
+<text x="65" y="761" class="spec" text-anchor="start">id, tender_id</text>
+<text x="18" y="786" class="mark" text-anchor="start">UX</text>
+<text x="65" y="786" class="spec" text-anchor="start">snapshots_current</text>
+<text x="18" y="811" class="mark" text-anchor="start">IX</text>
+<text x="65" y="811" class="spec" text-anchor="start">snapshots_history</text>
+<text x="18" y="836" class="mark" text-anchor="start">IX</text>
+<text x="65" y="836" class="spec" text-anchor="start">snapshots_open</text>
+</g>
+<g id="lot_rows" class="a0" transform="translate(1470 156)">
+<rect x="0" y="0" width="536" height="420" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">lot_rows</text>
+<text x="20" y="61" class="sub" text-anchor="start">Строка в составе извещения</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK</text>
+<text x="88" y="134" class="col" text-anchor="start">row_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">source_lot_id</text>
+<text x="498" y="162" class="type" text-anchor="end">text</text>
+<text x="520" y="162" class="mark" text-anchor="end">?</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">reported_lot_number</text>
+<text x="498" y="190" class="type" text-anchor="end">text</text>
+<text x="520" y="190" class="mark" text-anchor="end">?</text>
+<text x="17" y="218" class="mark" text-anchor="start">FK</text>
+<text x="88" y="218" class="col" text-anchor="start">tender_id</text>
+<text x="498" y="218" class="type" text-anchor="end">bigint</text>
+<text x="520" y="218" class="mark" text-anchor="end">?</text>
+<text x="17" y="246" class="mark" text-anchor="start">FK</text>
+<text x="88" y="246" class="col" text-anchor="start">lot_number</text>
+<text x="498" y="246" class="type" text-anchor="end">text</text>
+<text x="520" y="246" class="mark" text-anchor="end">?</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">title</text>
+<text x="498" y="274" class="type" text-anchor="end">text</text>
+<text x="520" y="274" class="mark" text-anchor="end">?</text>
+<text x="17" y="302" class="mark" text-anchor="start"></text>
+<text x="88" y="302" class="col" text-anchor="start">price</text>
+<text x="498" y="302" class="type" text-anchor="end">numeric</text>
+<text x="520" y="302" class="mark" text-anchor="end">?</text>
+<text x="17" y="330" class="mark" text-anchor="start"></text>
+<text x="88" y="330" class="col" text-anchor="start">currency</text>
+<text x="498" y="330" class="type" text-anchor="end">text</text>
+<text x="520" y="330" class="mark" text-anchor="end">?</text>
+<path class="rule" d="M16 344 H520"/>
+<text x="18" y="372" class="mark" text-anchor="start">UQ</text>
+<text x="65" y="372" class="spec" text-anchor="start">snapshot_id, lot_number</text>
+<text x="18" y="397" class="mark" text-anchor="start">IX</text>
+<text x="65" y="397" class="spec" text-anchor="start">rows_by_lot</text>
+</g>
+<g id="attachments" class="a1" transform="translate(54 1550)">
+<rect x="0" y="0" width="536" height="208" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">attachments</text>
+<text x="20" y="61" class="sub" text-anchor="start">Ссылка или имя в составе извещения</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK</text>
+<text x="88" y="134" class="col" text-anchor="start">file_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">name</text>
+<text x="498" y="162" class="type" text-anchor="end">text</text>
+<text x="520" y="162" class="mark" text-anchor="end">?</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">url</text>
+<text x="498" y="190" class="type" text-anchor="end">text</text>
+<text x="520" y="190" class="mark" text-anchor="end">?</text>
+</g>
+<g id="document_versions" class="a1" transform="translate(1470 1550)">
+<rect x="0" y="0" width="536" height="208" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">document_versions</text>
+<text x="20" y="61" class="sub" text-anchor="start">SHA-256 и дата загрузки файла</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="134" class="col" text-anchor="start">file_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start">PK</text>
+<text x="88" y="162" class="col" text-anchor="start">sha256</text>
+<text x="498" y="162" class="type" text-anchor="end">bytea</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">fetched_at</text>
+<text x="498" y="190" class="type" text-anchor="end">timestamptz</text>
+</g>
+<g id="assessments" class="a1" transform="translate(762 539)">
+<rect x="0" y="0" width="536" height="292" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">assessments</text>
+<text x="20" y="61" class="sub" text-anchor="start">Оценка закупки по версии правил</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK</text>
+<text x="88" y="134" class="col" text-anchor="start">assessment_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">assessed_at</text>
+<text x="498" y="162" class="type" text-anchor="end">timestamptz</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">rules_version</text>
+<text x="498" y="190" class="type" text-anchor="end">text</text>
+<text x="17" y="218" class="mark" text-anchor="start"></text>
+<text x="88" y="218" class="col" text-anchor="start">verdict</text>
+<text x="498" y="218" class="type" text-anchor="end">text</text>
+<text x="17" y="246" class="mark" text-anchor="start"></text>
+<text x="88" y="246" class="col" text-anchor="start">complexity</text>
+<text x="498" y="246" class="type" text-anchor="end">text</text>
+<text x="520" y="246" class="mark" text-anchor="end">?</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">risks</text>
+<text x="498" y="274" class="type" text-anchor="end">text</text>
+<text x="520" y="274" class="mark" text-anchor="end">?</text>
+</g>
+<g id="findings" class="a1" transform="translate(1470 696)">
+<rect x="0" y="0" width="536" height="376" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">findings</text>
+<text x="20" y="61" class="sub" text-anchor="start">Вывод по условию и его обоснование</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="134" class="col" text-anchor="start">assessment_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start">PK</text>
+<text x="88" y="162" class="col" text-anchor="start">finding_no</text>
+<text x="498" y="162" class="type" text-anchor="end">integer</text>
+<text x="17" y="190" class="mark" text-anchor="start">FK</text>
+<text x="88" y="190" class="col" text-anchor="start">row_no</text>
+<text x="498" y="190" class="type" text-anchor="end">integer</text>
+<text x="520" y="190" class="mark" text-anchor="end">?</text>
+<text x="17" y="218" class="mark" text-anchor="start"></text>
+<text x="88" y="218" class="col" text-anchor="start">criterion</text>
+<text x="498" y="218" class="type" text-anchor="end">text</text>
+<text x="17" y="246" class="mark" text-anchor="start"></text>
+<text x="88" y="246" class="col" text-anchor="start">verdict</text>
+<text x="498" y="246" class="type" text-anchor="end">text</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">reason</text>
+<text x="498" y="274" class="type" text-anchor="end">text</text>
+<text x="17" y="302" class="mark" text-anchor="start">FK</text>
+<text x="88" y="302" class="col" text-anchor="start">file_no</text>
+<text x="498" y="302" class="type" text-anchor="end">integer</text>
+<text x="520" y="302" class="mark" text-anchor="end">?</text>
+<text x="17" y="330" class="mark" text-anchor="start">FK</text>
+<text x="88" y="330" class="col" text-anchor="start">sha256</text>
+<text x="498" y="330" class="type" text-anchor="end">bytea</text>
+<text x="520" y="330" class="mark" text-anchor="end">?</text>
+<text x="17" y="358" class="mark" text-anchor="start"></text>
+<text x="88" y="358" class="col" text-anchor="start">excerpt</text>
+<text x="498" y="358" class="type" text-anchor="end">text</text>
+<text x="520" y="358" class="mark" text-anchor="end">?</text>
+</g>
+<g id="notifications" class="a2" transform="translate(762 905)">
+<rect x="0" y="0" width="536" height="607" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">notifications</text>
+<text x="20" y="61" class="sub" text-anchor="start">Одно сообщение о значимом изменении</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK</text>
+<text x="88" y="106" class="col" text-anchor="start">id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">FK</text>
+<text x="88" y="134" class="col" text-anchor="start">tender_id</text>
+<text x="498" y="134" class="type" text-anchor="end">bigint</text>
+<text x="17" y="162" class="mark" text-anchor="start">FK</text>
+<text x="88" y="162" class="col" text-anchor="start">snapshot_id</text>
+<text x="498" y="162" class="type" text-anchor="end">bigint</text>
+<text x="17" y="190" class="mark" text-anchor="start">FK</text>
+<text x="88" y="190" class="col" text-anchor="start">assessment_no</text>
+<text x="498" y="190" class="type" text-anchor="end">integer</text>
+<text x="17" y="218" class="mark" text-anchor="start"></text>
+<text x="88" y="218" class="col" text-anchor="start">chat_id</text>
+<text x="498" y="218" class="type" text-anchor="end">bigint</text>
+<text x="17" y="246" class="mark" text-anchor="start"></text>
+<text x="88" y="246" class="col" text-anchor="start">change_no</text>
+<text x="498" y="246" class="type" text-anchor="end">bigint</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">reason</text>
+<text x="498" y="274" class="type" text-anchor="end">text</text>
+<text x="17" y="302" class="mark" text-anchor="start"></text>
+<text x="88" y="302" class="col" text-anchor="start">material_state</text>
+<text x="498" y="302" class="type" text-anchor="end">jsonb</text>
+<text x="17" y="330" class="mark" text-anchor="start"></text>
+<text x="88" y="330" class="col" text-anchor="start">message_text</text>
+<text x="498" y="330" class="type" text-anchor="end">text</text>
+<text x="17" y="358" class="mark" text-anchor="start"></text>
+<text x="88" y="358" class="col" text-anchor="start">created_at</text>
+<text x="498" y="358" class="type" text-anchor="end">timestamptz</text>
+<text x="17" y="386" class="mark" text-anchor="start"></text>
+<text x="88" y="386" class="col" text-anchor="start">status</text>
+<text x="498" y="386" class="type" text-anchor="end">text</text>
+<text x="17" y="414" class="mark" text-anchor="start"></text>
+<text x="88" y="414" class="col" text-anchor="start">next_attempt_at</text>
+<text x="498" y="414" class="type" text-anchor="end">timestamptz</text>
+<text x="520" y="414" class="mark" text-anchor="end">?</text>
+<text x="17" y="442" class="mark" text-anchor="start"></text>
+<text x="88" y="442" class="col" text-anchor="start">lease_until</text>
+<text x="498" y="442" class="type" text-anchor="end">timestamptz</text>
+<text x="520" y="442" class="mark" text-anchor="end">?</text>
+<path class="rule" d="M16 456 H520"/>
+<text x="18" y="484" class="mark" text-anchor="start">UQ</text>
+<text x="65" y="484" class="spec" text-anchor="start">tender_id, chat_id, change_no</text>
+<text x="18" y="509" class="mark" text-anchor="start">IX</text>
+<text x="65" y="509" class="spec" text-anchor="start">notifications_ready</text>
+<text x="18" y="534" class="mark" text-anchor="start">IX</text>
+<text x="65" y="534" class="spec" text-anchor="start">notifications_lease</text>
+<text x="18" y="559" class="mark" text-anchor="start">UX</text>
+<text x="65" y="559" class="spec" text-anchor="start">notifications_in_flight</text>
+<text x="18" y="584" class="mark" text-anchor="start">IX</text>
+<text x="65" y="584" class="spec" text-anchor="start">notifications_assessment</text>
+</g>
+<g id="notification_attempts" class="a2" transform="translate(762 1584)">
+<rect x="0" y="0" width="536" height="339" rx="14" class="box"/>
+<path class="bghead" d="M1 14 Q1 1 14 1 H522 Q535 1 535 14 V78 H1 Z"/>
+<text x="20" y="33" class="name" text-anchor="start">notification_attempts</text>
+<text x="20" y="61" class="sub" text-anchor="start">История обращений к Telegram</text>
+<text x="17" y="106" class="mark" text-anchor="start">PK FK</text>
+<text x="88" y="106" class="col" text-anchor="start">notification_id</text>
+<text x="498" y="106" class="type" text-anchor="end">bigint</text>
+<text x="17" y="134" class="mark" text-anchor="start">PK</text>
+<text x="88" y="134" class="col" text-anchor="start">attempt_no</text>
+<text x="498" y="134" class="type" text-anchor="end">integer</text>
+<text x="17" y="162" class="mark" text-anchor="start"></text>
+<text x="88" y="162" class="col" text-anchor="start">started_at</text>
+<text x="498" y="162" class="type" text-anchor="end">timestamptz</text>
+<text x="17" y="190" class="mark" text-anchor="start"></text>
+<text x="88" y="190" class="col" text-anchor="start">finished_at</text>
+<text x="498" y="190" class="type" text-anchor="end">timestamptz</text>
+<text x="520" y="190" class="mark" text-anchor="end">?</text>
+<text x="17" y="218" class="mark" text-anchor="start"></text>
+<text x="88" y="218" class="col" text-anchor="start">outcome</text>
+<text x="498" y="218" class="type" text-anchor="end">text</text>
+<text x="17" y="246" class="mark" text-anchor="start"></text>
+<text x="88" y="246" class="col" text-anchor="start">error_code</text>
+<text x="498" y="246" class="type" text-anchor="end">text</text>
+<text x="520" y="246" class="mark" text-anchor="end">?</text>
+<text x="17" y="274" class="mark" text-anchor="start"></text>
+<text x="88" y="274" class="col" text-anchor="start">telegram_message_id</text>
+<text x="498" y="274" class="type" text-anchor="end">bigint</text>
+<text x="520" y="274" class="mark" text-anchor="end">?</text>
+<path class="rule" d="M16 288 H520"/>
+<text x="18" y="316" class="mark" text-anchor="start">UX</text>
+<text x="65" y="316" class="spec" text-anchor="start">attempts_guard</text>
+</g>
+<g><title>FOREIGN KEY (tender_id) REFERENCES tenders(id)</title>
+<path class="edge" d="M590 259 H762"/>
+<text x="600" y="249" class="card" text-anchor="start">1</text>
+<text x="752" y="249" class="card" text-anchor="end">0..*</text>
+</g>
+<g><title>FOREIGN KEY (tender_id) REFERENCES tenders(id)</title>
+<path class="optional" d="M322 383 V450"/>
+<text x="334" y="407" class="card" text-anchor="start">0..1</text>
+<text x="334" y="440" class="card" text-anchor="start">0..*</text>
+</g>
+<g><title>FOREIGN KEY (tender_id, lot_number) REFERENCES lots(tender_id, lot_number) MATCH FULL</title>
+<path class="optional" d="M1298 259 H1470"/>
+<text x="1308" y="249" class="card" text-anchor="start">0..1</text>
+<text x="1460" y="249" class="card" text-anchor="end">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id) REFERENCES notice_snapshots(id) / FOREIGN KEY (snapshot_id, tender_id) REFERENCES notice_snapshots(id, tender_id)</title>
+<path class="edge" d="M590 494 H1470"/>
+<text x="600" y="484" class="card" text-anchor="start">1</text>
+<text x="1460" y="484" class="card" text-anchor="end">0..*</text>
+<text x="1030" y="481" class="caption" text-anchor="middle">Два FK  ·  снимок и его закупка</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id) REFERENCES notice_snapshots(id)</title>
+<path class="edge" d="M590 739 H762"/>
+<text x="600" y="729" class="card" text-anchor="start">1</text>
+<text x="752" y="729" class="card" text-anchor="end">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, tender_id) REFERENCES notice_snapshots(id, tender_id)</title>
+<path class="edge" d="M590 1138 H762"/>
+<text x="600" y="1128" class="card" text-anchor="start">1</text>
+<text x="752" y="1128" class="card" text-anchor="end">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id) REFERENCES notice_snapshots(id)</title>
+<path class="edge" d="M322 1309 V1550"/>
+<text x="334" y="1333" class="card" text-anchor="start">1</text>
+<text x="334" y="1540" class="card" text-anchor="start">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, row_no) REFERENCES lot_rows(snapshot_id, row_no)</title>
+<path class="optional" d="M1738 576 V696"/>
+<text x="1750" y="600" class="card" text-anchor="start">0..1</text>
+<text x="1750" y="686" class="card" text-anchor="start">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, assessment_no) REFERENCES assessments(snapshot_id, assessment_no)</title>
+<path class="edge" d="M1298 776 H1470"/>
+<text x="1308" y="766" class="card" text-anchor="start">1</text>
+<text x="1460" y="766" class="card" text-anchor="end">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, assessment_no) REFERENCES assessments(snapshot_id, assessment_no)</title>
+<path class="edge" d="M1030 831 V905"/>
+<text x="1042" y="855" class="card" text-anchor="start">1</text>
+<text x="1042" y="895" class="card" text-anchor="start">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, file_no, sha256) REFERENCES document_versions(snapshot_id, file_no, sha256)</title>
+<path class="optional" d="M1738 1550 V1072"/>
+<text x="1750" y="1538" class="card" text-anchor="start">0..1</text>
+<text x="1750" y="1097" class="card" text-anchor="start">0..*</text>
+</g>
+<g><title>FOREIGN KEY (snapshot_id, file_no) REFERENCES attachments(snapshot_id, file_no)</title>
+<path class="edge" d="M322 1758 V1998 H1738 V1758"/>
+<text x="336" y="1785" class="card" text-anchor="start">1</text>
+<text x="1752" y="1785" class="card" text-anchor="start">0..*</text>
+<text x="1030" y="1984" class="caption" text-anchor="middle">Версии одного вложения</text>
+</g>
+<g><title>FOREIGN KEY (notification_id) REFERENCES notifications(id)</title>
+<path class="edge" d="M1030 1512 V1584"/>
+<text x="1042" y="1536" class="card" text-anchor="start">1</text>
+<text x="1042" y="1574" class="card" text-anchor="start">0..*</text>
+</g>
+</svg>

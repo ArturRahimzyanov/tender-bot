@@ -27,6 +27,8 @@ internal data class TenderLot(
     val primaryPlatform: String? = null,
     val purchaseNumber: String? = null,
     val lotNumber: String? = null,
+    // Внутренний идентификатор лота у источника не входит в ключ первичной площадки.
+    val sourceLotId: String? = null,
     val primaryUrl: URI? = null,
     val sourceUrl: URI? = null,
     val price: BigDecimal? = null,
@@ -36,11 +38,11 @@ internal data class TenderLot(
     // null — источник не сообщил состав документов, пустой список — вложений нет.
     val documents: List<TenderDocument>? = null,
 ) {
-    val key: LotKey? = when {
-        primaryPlatform.isNullOrBlank() -> null
-        purchaseNumber.isNullOrBlank() -> null
-        lotNumber.isNullOrBlank() -> null
-        else -> LotKey(primaryPlatform.trim(), purchaseNumber.trim(), lotNumber.trim())
+    val tenderKey: TenderKey? = TenderKey.from(primaryPlatform, purchaseNumber)
+    val key: LotKey? = if (tenderKey != null && !lotNumber.isNullOrBlank()) {
+        LotKey(tenderKey.primaryPlatform, tenderKey.purchaseNumber, lotNumber.trim())
+    } else {
+        null
     }
 }
 
